@@ -1,0 +1,2 @@
+-----IA auxiliando tambem dirétamente no programa------- inteligencia e atuadores
+com a forma que estou desenvolvendo Ubins, IA poderá tambem modificar entradas e saidas, ordem de execução, auxiliar na manutenção / melhorias de programas e tudo isso em tempo real.
