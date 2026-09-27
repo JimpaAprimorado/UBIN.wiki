@@ -29,3 +29,30 @@ para casos onde um dado de 16bits estrapole, poderemos desenvolver duas tecnicas
 2- adicionar uma chave de compactação e compactar os dados novamente antes de estrapolar.
 
 alem disto vale lembrar que ao estrapolar o byte acima será alterado tambem, e isso faz parte do comportamento previsivel, se bem implementado poderemos tirar proveito disto.
+
+
+ADENDO PROVISORIO:
+
+apos exaustivamente procurar, encontrei uma formula eletronica para trabalhar dirétamente nos comandos minimos de CPUs de forma instantanea, não mais exigindo utilizar ciclos especificos como o comando ADD do x86/64
+
+aqui esta a solução:
+	R1	R2		R12
+	01	01	=	2
+	00	10	=	2
+
+aqui eu faço um particionamento interno no registrador de 4bits, do qual serão 2bits primarios para R1 e 2bits secundarios para R2.
+acontece que simplesmente ao adicionar os valores desejados usando a codificação padrão utilizada ou seja: 3(numerico) = 11(bit) / 2(numerico) = 10(bit) / 1(numerico) = 01(bit)
+então apenas adicionando os valores no registrador principal RR, teremos instantaneamente o resultado esperado. isso é muito mais poderoso doque parece, é simplesmente incrivel.
+
+o meu Desenvolvimento com Ubins da um novo salto neste momento porque MULTBANDREGs, poderá ser enfim utilizado de verdade.
+a ideia é que podemos utilizar registradores ainda maiores, com particionamentos menores, dos quais possibilitam calculos matemáticos de soma simultaneamente instantaneamente, simplesmente adicionando-os no registrador.
+
+é fato que há consequencias, em caso de extrapolação ocorrerá uma propagação com interferencia para outros registradores particionados superiores, então isso deve ser considerado como um bonus, porque podemos implementar recursos especificos que contam com este efeito natural.
+
+para somas de numeros dos quais os resultados são imprevisivelmente conhecidos no que se trata ao tamanho que pode exigir mais bits doque contemos para representalo entre 2 registradores menores, então estabeleço regras simples e claras:
+
+1- fazer apenas 1 soma por ciclo em cada registrador fisico, em caso de numeros que resultam em dimensões desconhecidas, apesar disso ainda pode ser utilizado o restante como extrapolação para outros usos simultaneos.
+2- extrapolações que interferem nos registradores particionados se forem desejados posso trabalhar com defasagem ciclica para permitir maior maleabilidade sobre calculos.
+
+o mais importante agora é buscar encontrar o oposto da soma, e obviamente é claro e obvio que podemos presumir que a subtração tambem esta no mesmo espaço fisico e de mesmo modo instantaneo como a soma, bastando agora simplesmente encontrar o ponto de vista correto.
+apesar de muito poderoso esta descoberta incrivel, há desafios para implementações em SOs atuais, pois provavelmente consumiriamos mais ciclos para decidir como será inserido os valores internamente dos registradores particionados. isso se dá devido ao sistema convencional utilizado atualmente na qual impede o maximo de uso e performance desta nova arquitetura de trabalho, isso então exige obrigatoriamente uma arquitetura visual/interpretativa que lida corretamente com oque venho desenvolvendo, provavelmente será mais facil fazer Ubins como SistemaOperativo doque remendar oque ja esta prestes a desmoronar. 
