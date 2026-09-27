@@ -36,9 +36,9 @@ ADENDO PROVISORIO:
 apos exaustivamente procurar, encontrei uma formula eletronica para trabalhar dirétamente nos comandos minimos de CPUs de forma instantanea, não mais exigindo utilizar ciclos especificos como o comando ADD do x86/64
 
 aqui esta a solução:
-	R1	R2		R12
-	01	01	=	2
-	00	10	=	2
+	R1	R2		R12 -> um unico registrador, dividio se torna R1 e R2
+	01	01	=	2     = 0101 -> apesar de resultados diferentes são unicos, portanto para numérico basta considerarmos iguais
+	00	10	=	2     = 0010 -> 
 
 aqui eu faço um particionamento interno no registrador de 4bits, do qual serão 2bits primarios para R1 e 2bits secundarios para R2.
 acontece que simplesmente ao adicionar os valores desejados usando a codificação padrão utilizada ou seja: 3(numerico) = 11(bit) / 2(numerico) = 10(bit) / 1(numerico) = 01(bit)
@@ -56,3 +56,21 @@ para somas de numeros dos quais os resultados são imprevisivelmente conhecidos 
 
 o mais importante agora é buscar encontrar o oposto da soma, e obviamente é claro e obvio que podemos presumir que a subtração tambem esta no mesmo espaço fisico e de mesmo modo instantaneo como a soma, bastando agora simplesmente encontrar o ponto de vista correto.
 apesar de muito poderoso esta descoberta incrivel, há desafios para implementações em SOs atuais, pois provavelmente consumiriamos mais ciclos para decidir como será inserido os valores internamente dos registradores particionados. isso se dá devido ao sistema convencional utilizado atualmente na qual impede o maximo de uso e performance desta nova arquitetura de trabalho, isso então exige obrigatoriamente uma arquitetura visual/interpretativa que lida corretamente com oque venho desenvolvendo, provavelmente será mais facil fazer Ubins como SistemaOperativo doque remendar oque ja esta prestes a desmoronar. 
+
+
+então o principal funcionamento em questão é que naturalmente tendemos a pensar que  2+1 = 3 é igual á 1+2 = 3, porem a verdade é que temos 2 resultados com o mesmo valor semantico, no entanto não nescessáriamente são identicos, oque quero dizer é que em bits podemos entender que cada resultado é unico, a diferença principal é que para que isso fucnione corretamente devemos entender a consideração final na qual alguns resultados em bits apontarão para o mesmo valor numérico.
+um outro detalhe é que não nescessáriamente ele aponta de mesmo modo para outros objetivos como letras, pixels etc... oque torna ainda mais versatil. então tudo é questão de perspectiva, e convensão.
+
+
+uma explicação mais aprofundada sobre o caso da soma sitado acima:
+
+se considerarmos inicialmente entradas de 2 bits para cada input, teremos 4bits.
+é importante dizer que estes bits de entrada devem ser considerados de forma convencional tratada numericamente:
+
+00 = 0
+01 = 1
+10 = 2
+11 = 3
+
+temos ao fin 16 possibilidades eliminando as que se repetem como 1+1 = 2 porem se espelharmos nada altera.
+estas 16 possibilidades matemáticas, tambem coincidem perfeitamente com as 16 possibilidades reais de bits, e cada uma sendo unica.
