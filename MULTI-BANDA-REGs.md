@@ -61,16 +61,68 @@ apesar de muito poderoso esta descoberta incrivel, há desafios para implementa�
 então o principal funcionamento em questão é que naturalmente tendemos a pensar que  2+1 = 3 é igual á 1+2 = 3, porem a verdade é que temos 2 resultados com o mesmo valor semantico, no entanto não nescessáriamente são identicos, oque quero dizer é que em bits podemos entender que cada resultado é unico, a diferença principal é que para que isso fucnione corretamente devemos entender a consideração final na qual alguns resultados em bits apontarão para o mesmo valor numérico.
 um outro detalhe é que não nescessáriamente ele aponta de mesmo modo para outros objetivos como letras, pixels etc... oque torna ainda mais versatil. então tudo é questão de perspectiva, e convensão.
 
-
 uma explicação mais aprofundada sobre o caso da soma sitado acima:
 
-se considerarmos inicialmente entradas de 2 bits para cada input, teremos 4bits.
-é importante dizer que estes bits de entrada devem ser considerados de forma convencional tratada numericamente:
+se considerarmos inicialmente entradas de 2 bits para cada input, teremos 4bits. é importante dizer que estes bits de entrada devem ser considerados de forma convencional tratada numericamente:
 
-00 = 0
-01 = 1
-10 = 2
-11 = 3
+00 = 0 01 = 1 10 = 2 11 = 3
 
-temos ao fin 16 possibilidades eliminando as que se repetem como 1+1 = 2 porem se espelharmos nada altera.
-estas 16 possibilidades matemáticas, tambem coincidem perfeitamente com as 16 possibilidades reais de bits, e cada uma sendo unica.
+temos ao fin 16 possibilidades eliminando as que se repetem como 1+1 = 2 porem se espelharmos nada altera. estas 16 possibilidades matemáticas, tambem coincidem perfeitamente com as 16 possibilidades reais de bits, e cada uma sendo unica. oque torna rastreavel.
+
+01 01 = 0101 = 2
+10 00 = 1000 = 2
+00 10 = 0010 = 2
+
+01 00 = 0100 = 1
+
+
+subtração:              a subtração se feita pela desconstrução de soma, ja que soma é rastreavel:
+       R1    R2 -> colhemos sempre o resultado em R2 para:
+   2 -  1  =  1 
+0101 = 01    01 = 1
+
+       R1    R2
+   2 -  2  =  0
+1000 = 10    00 = 0
+
+
+agora para divisao: -> colhemos o resultado em R1, porem só há 1 tipo de 2 que aceita ser dividido é o 2 referenciado por 0010, ou seja é o codigo que indica o 2 divisivel.
+       R2    R1
+   2 /  2  =  0
+0010 = 10    00 = 0
+   
+   2 /  1  =  2
+0101 = 01    01 = erro
+
+   2 /  0  =  0
+1000 = 00    10 = erro
+
+
+multplicaçãoo: -> a multiplicação provavelmente funcionará acredito eu como soma, ou seja entra-se 2 registradores menores para sair um maior, pois a tendencia da multiplicação é elevar o valor numérico, então acredito que seria pelomenos nescessário 6 a 8 bits para saida em multiplicação
+       R1    R2
+   2 *  1  =  2
+0101 = 01    01 = 1 erro
+
+   2 *  2  =  4 
+1000 = 10    00 = 0 erro
+
+   2 *  0  =  0
+0010 = 00    10 = 2 erro
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
